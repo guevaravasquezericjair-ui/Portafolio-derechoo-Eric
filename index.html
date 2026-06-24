@@ -44,28 +44,28 @@
         .section-title::after { content: ''; display: block; width: 60px; height: 3px; background: var(--accent); margin: 15px auto 0; }
 
         /* ================= BOTONES ================= */
-        .btn { display: inline-block; padding: 14px 32px; font-size: 1rem; font-weight: 500; border-radius: 4px; border: 2px solid transparent; cursor: pointer; transition: var(--transition); text-align: center; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; justify-content: center; padding: 14px 32px; font-size: 1rem; font-weight: 500; border-radius: 4px; border: 2px solid transparent; cursor: pointer; transition: var(--transition); text-align: center; }
         .btn-primary { background-color: var(--accent); color: var(--bg-light); }
         .btn-primary:hover { background-color: #B38F20; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(201, 162, 39, 0.2); }
         .btn-outline { background-color: transparent; border-color: var(--primary); color: var(--primary); }
         .btn-outline:hover { background-color: var(--primary); color: var(--bg-light); transform: translateY(-3px); }
+        .btn-whatsapp { border-color: #25D366; color: #25D366; }
+        .btn-whatsapp:hover { background-color: #25D366; color: var(--bg-light); border-color: #25D366; }
 
         /* ================= HERO SECTION ================= */
         .hero { height: 100vh; display: flex; align-items: center; background-color: var(--bg-light); position: relative; overflow: hidden; padding-top: 60px; }
         .hero-container { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; width: 100%; }
         .hero-text h1 { font-size: 4rem; line-height: 1.1; margin-bottom: 20px; color: var(--primary); }
         .hero-text p { font-size: 1.1rem; color: var(--text-gray); margin-bottom: 40px; font-weight: 400; max-width: 90%; }
-        .hero-btns { display: flex; gap: 20px; }
+        .hero-btns { display: flex; gap: 20px; flex-wrap: wrap; }
         
-        /* Contenedor Fotografía Hero Integrada */
         .hero-img-wrapper { position: relative; height: 70vh; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1); background-color: var(--bg-gray); display: flex; align-items: center; justify-content: center; border: 1px solid #E2E8F0; }
         .hero-personal-img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
-        .hero-img-wrapper::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,23,42,0.4), transparent); }
+        .hero-img-wrapper::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,23,42,0.2), transparent); }
 
         /* ================= SOBRE MÍ ================= */
         .about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: center; }
         
-        /* Contenedor Fotografía Sobre Mí Integrada */
         .about-img { height: 500px; background-color: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--accent); position: relative; overflow: hidden; }
         .about-personal-img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
         .about-img::before { content: ''; position: absolute; top: -15px; left: -15px; right: 15px; bottom: 15px; border: 2px solid var(--accent); border-radius: 8px; z-index: -1; }
@@ -87,10 +87,10 @@
         .academic-objective h3 { color: var(--accent); margin-bottom: 15px; }
         .academic-objective p { color: #E2E8F0; font-size: 1.1rem; font-style: italic; max-width: 800px; margin: 0 auto; }
 
-        /* ================= PARTICIPACIÓN ACADÉMICA (NUEVO CON PÓSTER) ================= */
+        /* ================= PARTICIPACIÓN ACADÉMICA ================= */
         .event-card { background: var(--bg-light); border-radius: 8px; display: grid; grid-template-columns: 1fr 2fr; overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.05); }
-        .event-img { background-color: var(--primary); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-        .event-poster-img { max-width: 100%; height: auto; object-fit: contain; }
+        .event-img { background-color: var(--primary); display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 20px; }
+        .event-poster-img { max-width: 100%; height: auto; object-fit: contain; border-radius: 4px; }
         .event-info { padding: 50px; }
         .event-info h3 { font-size: 2rem; margin-bottom: 20px; line-height: 1.3; }
         .event-info > p { color: var(--text-gray); font-size: 1.1rem; margin-bottom: 30px; }
@@ -106,7 +106,7 @@
         .exp-card h3 { font-size: 1.3rem; margin-bottom: 15px; }
         .exp-card p { color: var(--text-gray); font-size: 0.95rem; }
 
-        /* ================= HABILIDADES (BARRAS DE PROGRESO) ================= */
+        /* ================= HABILIDADES ================= */
         .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1000px; margin: 0 auto; }
         .skill-item { margin-bottom: 25px; }
         .skill-info { display: flex; justify-content: space-between; margin-bottom: 10px; font-weight: 500; color: var(--primary); }
@@ -129,6 +129,8 @@
         .social-link { display: flex; align-items: center; gap: 15px; padding: 15px; background: var(--bg-light); border-radius: 8px; border: 1px solid #E2E8F0; font-weight: 500; transition: var(--transition); }
         .social-link:hover { border-color: var(--accent); transform: translateX(5px); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
         .social-link i { font-size: 1.2rem; color: var(--primary); }
+        .social-link.whatsapp:hover { border-color: #25D366; }
+        .social-link.whatsapp i { color: #25D366; }
         
         .contact-form { background: var(--bg-light); padding: 40px; border-radius: 8px; box-shadow: 0 15px 40px rgba(0,0,0,0.05); }
         .form-group { margin-bottom: 20px; }
@@ -149,15 +151,14 @@
             .hero-text h1 { font-size: 3rem; }
             .hero-img-wrapper { height: 400px; margin-top: 40px; }
             .hero { height: auto; padding: 120px 0 60px; }
-            .event-img { padding: 30px; flex-direction: row; gap: 20px; justify-content: flex-start; }
-            .event-img img { max-height: 200px; }
-            .event-img i { margin-bottom: 0; font-size: 2.5rem; }
+            .event-img { padding: 30px; }
+            .event-img img { max-height: 300px; }
             .about-img { height: 400px; }
         }
 
         @media (max-width: 576px) {
             .hero-text h1 { font-size: 2.5rem; }
-            .hero-btns { flex-direction: column; }
+            .hero-btns { flex-direction: column; width: 100%; }
             .about-traits, .social-links { grid-template-columns: 1fr; }
             .section { padding: 70px 0; }
             .event-info { padding: 30px; }
@@ -174,11 +175,11 @@
                 <p>Estudiante de Derecho | Investigación Jurídica | Argumentación | Liderazgo Académico</p>
                 <div class="hero-btns">
                     <a href="#formacion" class="btn btn-primary">Conoce mi trayectoria</a>
-                    <a href="#contacto" class="btn btn-outline">Contáctame</a>
+                    <a href="https://wa.me/51901393307" target="_blank" class="btn btn-outline btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> Contáctame</a>
                 </div>
             </div>
             <div class="hero-img-wrapper" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
-                <img src="image_1.png" alt="Eric Jair Guevara Vásquez, Estudiante de Derecho" class="hero-personal-img">
+                <img src="foto.jpg" alt="Eric Jair Guevara Vásquez, Estudiante de Derecho" class="hero-personal-img">
             </div>
         </div>
     </section>
@@ -188,7 +189,7 @@
             <h2 class="section-title" data-aos="fade-up">Sobre Mí</h2>
             <div class="about-grid">
                 <div class="about-img" data-aos="fade-right">
-                    <img src="image_1.png" alt="Eric Jair Guevara Vásquez, Fotografía Personal" class="about-personal-img">
+                    <img src="foto.jpg" alt="Eric Jair Guevara Vásquez, Fotografía Personal" class="about-personal-img">
                 </div>
                 <div class="about-content" data-aos="fade-left">
                     <p>Soy <strong>Eric Jair Guevara Vásquez</strong>, estudiante de Derecho comprometido con la excelencia académica, la investigación jurídica y el desarrollo de habilidades de liderazgo. Mi formación se fundamenta en el pensamiento crítico, la ética profesional y la búsqueda constante del conocimiento jurídico.</p>
@@ -240,7 +241,7 @@
             
             <div class="event-card" data-aos="fade-up">
                 <div class="event-img">
-                    <img src="image_0.png" alt="Póster de la III Jornada de Investigación Jurídica - UPeU" class="event-poster-img">
+                    <img src="jornada.jpg" alt="Póster de la III Jornada de Investigación Jurídica - UPeU" class="event-poster-img">
                 </div>
                 <div class="event-info">
                     <h3>III Jornada de Investigación Jurídica – UPeU</h3>
@@ -371,6 +372,7 @@
                     <p>Estoy abierto a nuevas oportunidades de investigación, proyectos académicos y conexiones profesionales.</p>
                     
                     <div class="social-links">
+                        <a href="https://wa.me/51901393307" target="_blank" class="social-link whatsapp"><i class="fa-brands fa-whatsapp"></i> WhatsApp Directo</a>
                         <a href="#" class="social-link"><i class="fa-solid fa-envelope"></i> Correo profesional</a>
                         <a href="#" class="social-link"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
                         <a href="#" class="social-link"><i class="fa-brands fa-facebook-f"></i> Facebook</a>
@@ -420,7 +422,7 @@
             duration: 800
         });
 
-        // Lógica para animar las barras de progreso cuando entran en pantalla
+        // Lógica para animar las barras de progreso
         document.addEventListener("DOMContentLoaded", function() {
             const skillFills = document.querySelectorAll('.fill-anim');
             
